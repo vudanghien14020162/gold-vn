@@ -1,7 +1,7 @@
 const SHOPEE_LINKS = [
-  "https://s.shopee.vn/4qDTbqjnkY",
+  "https://s.shopee.vn/8pnlBDvQSK",
   "https://s.lazada.vn/s.nfRfX?c=r&t=p-i3TByO5-sGWBFMZ",
-  "https://s.shopee.vn/4qDTbqjnkY",
+  "https://s.shopee.vn/8pnlBDvQSK",
 ];
 export function handleAffiliateRedirect(rate = 0.4) {
   const random = Math.random();

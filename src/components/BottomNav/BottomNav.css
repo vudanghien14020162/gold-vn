@@ -1,63 +1,156 @@
+/* Mặc định ẩn trên Desktop / màn hình lớn */
 .bottom-nav {
-  min-height: 66px;
-  padding: 0 24px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-
-  background: rgba(255, 250, 246, 0.96);
-  border-top: 1px solid var(--color-border);
+  display: none;
 }
 
-.bottom-nav button {
-  position: relative;
-
-  height: 66px;
-  padding: 0 10px;
-
-  border: 0;
-  background: transparent;
-
-  color: var(--color-muted);
-  font-size: 15px;
-  font-weight: 500;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.bottom-nav button:hover {
-  color: var(--color-gold-dark);
-}
-
-.bottom-nav .bottom-active {
-  color: var(--color-gold-dark);
-  font-weight: 800;
-}
-
-.bottom-nav .bottom-active::after {
-  content: "";
-
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 12px;
-
-  height: 2px;
-  border-radius: 999px;
-
-  background: linear-gradient(
-    90deg,
-    var(--color-gold-light),
-    var(--color-gold-dark)
-  );
-}
-
-/* Mobile: đã có menu trên Header rồi thì ẩn bottom-nav cho gọn */
+/* Chỉ hiển thị trên Mobile và màn hình nhỏ (<= 768px) */
 @media (max-width: 768px) {
   .bottom-nav {
-    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+
+    background: linear-gradient(
+      to top,
+      rgba(255, 250, 246, 0.98) 55%,
+      rgba(255, 250, 246, 0)
+    );
+    pointer-events: none;
+  }
+
+  /* Khung viên thuốc nổi viền vàng gold */
+  .bottom-nav__container {
+    pointer-events: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+
+    width: 100%;
+    max-width: 480px;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Ẩn thanh cuộn trên Firefox */
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 253, 248, 0.96),
+      rgba(253, 246, 232, 0.94)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1.5px solid var(--color-border, #e5cca0);
+    border-radius: 999px;
+    box-shadow:
+      0 10px 24px -6px rgba(138, 104, 48, 0.18),
+      0 3px 8px rgba(138, 104, 48, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .bottom-nav__container::-webkit-scrollbar {
+    display: none; /* Ẩn thanh cuộn trên Chrome/Safari */
+  }
+
+  /* Các nút menu tối ưu cho ngón tay chạm trên mobile */
+  .bottom-nav__item {
+    position: relative;
+    flex: 1 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 40px;
+    padding: 0 12px;
+
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+
+    color: var(--color-muted, #5c4e3e);
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color 0.22s ease,
+      background-color 0.22s ease,
+      transform 0.16s ease;
+  }
+
+  .bottom-nav__label {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bottom-nav__label::after {
+    content: attr(data-text);
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    user-select: none;
+    pointer-events: none;
+    font-weight: 700;
+  }
+
+  .bottom-nav__item:active {
+    transform: scale(0.96);
+  }
+
+  /* Tab đang chọn */
+  .bottom-nav__item.bottom-active {
+    color: var(--color-gold-dark, #7a5419);
+    font-weight: 700;
+    background: linear-gradient(135deg, #faebc4, #f3da9e);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  /* Thanh line ánh kim vàng nằm sát mép dưới */
+  .bottom-nav__item::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+
+    width: 60%;
+    height: 2.5px;
+    border-radius: 999px;
+
+    background: linear-gradient(
+      90deg,
+      var(--color-gold-dark, #a67c2e) 0%,
+      var(--color-gold-light, #f5d78e) 50%,
+      var(--color-gold-dark, #a67c2e) 100%
+    );
+
+    transform: translateX(-50%) scaleX(0);
+    opacity: 0;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  .bottom-nav__item.bottom-active::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Màn hình điện thoại rất nhỏ (<= 380px) */
+@media (max-width: 380px) {
+  .bottom-nav__item {
+    padding: 0 9px;
+    font-size: 12.5px;
   }
 }
