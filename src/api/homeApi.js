@@ -1,5 +1,5 @@
 const API_BASE_URL = "https://be-gold-mongo-mysql.vercel.app";
-const FORECAST_API_URL = "https://gold-forecast-fastapi-ml-production.up.railway.app";
+const FORECAST_API_URL = "https://gold-forecast-fastapi-ml-production-8e5748c6.up.railway.app";
 async function request(path) {
   const response = await fetch(`${API_BASE_URL}${path}`);
 

@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://gold-forecast-fastapi-ml-production.up.railway.app";
+const API_BASE_URL = "https://gold-forecast-fastapi-ml-production-8e5748c6.up.railway.app";
 
 async function requestJson(url) {
   const response = await fetch(url);
